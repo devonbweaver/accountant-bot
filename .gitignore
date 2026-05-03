@@ -1,0 +1,36 @@
+# Secrets — NEVER commit
+.env
+.env.local
+.env.production
+gmail_oauth_client.json
+*.pem
+*.key
+
+# Runtime data — financial records, never push to GitHub
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# Backups (pre-deploy snapshots)
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.Python
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

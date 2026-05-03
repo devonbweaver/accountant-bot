@@ -1,0 +1,20 @@
+[Unit]
+Description=Accountant Bot — Discord-native personal accountant
+After=network.target
+
+[Service]
+Type=simple
+# Run as a non-root user in production. Pick any unprivileged user that owns
+# WorkingDirectory + .venv. Example assumes a system user "accountant" with
+# the project at /opt/accountant-bot — adjust to your setup.
+User=accountant
+WorkingDirectory=/opt/accountant-bot
+ExecStart=/opt/accountant-bot/.venv/bin/python src/bot.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:/opt/accountant-bot/logs/accountant.log
+StandardError=append:/opt/accountant-bot/logs/accountant.log
+
+[Install]
+WantedBy=multi-user.target
